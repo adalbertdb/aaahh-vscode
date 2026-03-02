@@ -1,0 +1,71 @@
+{
+  "name": "code-break-meme",
+  "displayName": "Code Break Meme",
+  "description": "Play a meme audio when terminal commands fail.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeBreakMeme.playNow",
+        "title": "Code Break Meme: Play Sound Now"
+      }
+    ],
+    "configuration": {
+      "title": "Code Break Meme",
+      "properties": {
+        "codeBreakMeme.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable meme sound playback on failed terminal command execution."
+        },
+        "codeBreakMeme.soundPath": {
+          "type": "string",
+          "default": "/home/dennis/proyectos/aaahh-vscode/AUGGHH-AHHHHH sound effect.mp3",
+          "description": "Absolute path to a local audio file (e.g. /home/user/sounds/bruh.mp3)."
+        },
+        "codeBreakMeme.playerCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional command to play audio. If empty, extension auto-detects (Linux: paplay/aplay/mpg123/ffplay, macOS: afplay, Windows: PowerShell Media.SoundPlayer)."
+        },
+        "codeBreakMeme.cooldownMs": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 0,
+          "description": "Minimum time between meme plays in milliseconds."
+        },
+        "codeBreakMeme.notifyOnMissingSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning if a failed command is detected but no sound file is configured."
+        },
+        "codeBreakMeme.playOnExtensionErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also play sound on unhandled extension runtime errors in the Extension Development Host."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.15",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4"
+  }
+}
