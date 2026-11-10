@@ -1,36 +1,38 @@
-# Code Break Meme (VS Code Extension)
+# 🔊 Code Break Meme
 
-Play a meme sound whenever a terminal command fails.
+**A VS Code extension that plays a meme sound every time a terminal command fails.**
 
-## Features
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![VS Code API](https://img.shields.io/badge/VS%20Code-%E2%89%A51.90-007ACC?logo=visualstudiocode&logoColor=white)
+![Platforms](https://img.shields.io/badge/Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
 
-- Detects non-zero exit codes from terminal shell integration.
-- Plays your configured local audio file.
-- Has a cooldown to avoid spam.
-- Includes a manual command: **Code Break Meme: Play Sound Now**.
+`npm test` fails → *AAAHH*. A small side project to learn the VS Code extension API, and a reminder not to take broken builds too seriously.
 
-## Setup
+## How it works
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Build extension:
-   ```bash
-   npm run compile
-   ```
-3. Press `F5` in VS Code to launch the Extension Development Host.
-4. In the dev host settings, set `codeBreakMeme.soundPath` to a local audio file (for example `/home/you/sounds/bruh.mp3`).
+- Listens to VS Code's **terminal shell integration** events (`onDidEndTerminalShellExecution`) and reacts to any non-zero exit code.
+- Plays the audio file you choose with whatever player your OS has: `paplay`, `aplay`, `mpg123` or `ffplay` on Linux, `afplay` on macOS, PowerShell `Media.SoundPlayer` on Windows. You can also set your own player command.
+- A **cooldown** stops it from spamming when several commands fail in a row.
+- Includes a manual command for testing: **Code Break Meme: Play Sound Now**.
+
+## Try it
+
+```bash
+npm install
+npm run compile
+```
+
+Press `F5` in VS Code to open an Extension Development Host, then set `codeBreakMeme.soundPath` to an audio file. The repo includes one: `AUGGHH-AHHHHH sound effect.mp3`.
 
 ## Settings
 
-- `codeBreakMeme.enabled`: enable/disable playback on failed commands.
-- `codeBreakMeme.soundPath`: absolute path to your local audio file.
-- `codeBreakMeme.playerCommand`: custom player command (optional).
-- `codeBreakMeme.cooldownMs`: minimum interval between plays.
-- `codeBreakMeme.notifyOnMissingSound`: warning when no valid sound path exists.
+| Setting | Description |
+|---|---|
+| `codeBreakMeme.enabled` | Turn playback on failed commands on or off. |
+| `codeBreakMeme.soundPath` | Absolute path to the audio file. |
+| `codeBreakMeme.playerCommand` | Custom player command (optional; auto-detected otherwise). |
+| `codeBreakMeme.cooldownMs` | Minimum time between plays, in milliseconds. |
+| `codeBreakMeme.notifyOnMissingSound` | Warn when a command fails but no sound is configured. |
+| `codeBreakMeme.playOnExtensionErrors` | Also play on unhandled errors in the Extension Development Host. |
 
-## Notes
-
-- Requires VS Code shell integration events support.
-- On Linux, auto-detects one of: `paplay`, `aplay`, `mpg123`, `ffplay`.
+> Requires a terminal with shell integration enabled (the default for bash, zsh, fish and PowerShell in recent VS Code versions).
